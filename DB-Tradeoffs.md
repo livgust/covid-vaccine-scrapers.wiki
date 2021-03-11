@@ -16,6 +16,12 @@ Tables needed:
   * plus add a "view" on it - latest output table - a fake table generated from a real table; just grab the most recent
 - Table 3: Each location for each run of scraper - distinguish between stale data and no data (to show we scraped for everything)
 
+Specific solutions:
+- Postgres
+- Fauna
+Postgres offers SQL as a query language, while Fauna supports GraphQL and FQL.
+
+
 
 What else *might* we want to store? (nvm - Diana's team is already doing this)
 ~~- Patient information: name, birthdate, insurance info, email address, phone number, availability, etc. The schema here is a lot clearer and should probably be implemented with a SQL database (perhaps Postgres). But we can punt on this decision until we need a solution for this.~~
