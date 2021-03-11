@@ -11,7 +11,7 @@ Solution:
 The scrapers mostly follow a common schema. (We should enforce this.) But if we do have a common schema, it will be easy to create a relational DB to store the info. 
 
 Tables needed:
-- Table 1 for storing scrapers and info (id, name, signup link)
+- Table 1 for storing location info (id, name, signup link)
 - Table 2: BIG log-event-based table: each time it runs, add a row to table (link back to id for location)
   * plus add a "view" on it - latest output table - a fake table generated from a real table; just grab the most recent
 - Table 3: Each location for each run of scraper - distinguish between stale data and no data (to show we scraped for everything)
