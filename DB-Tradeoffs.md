@@ -2,8 +2,10 @@ What do we need to store?
 - availability data generated from each scraper run (they run every 1 min)
 - we need to store the data *over time* so we can query for it historically
 
-What's wrong with the current approach? (publish a new JSON file to S3 every 1 min)
-- it's hard to query historical data
+What do we want that we don't get with the current approach? (publish a new JSON file to S3 every 1 min)
+- ability to more easily and reliably aggregate data
+- better data maintainability (for example, we can have ONE entry for Gillette East instead of some phantom ones lying around - it's easier to manage)
+- ability to query data different ways for data analysis
 
 Priorities: 
 - easy to migrate to
@@ -22,7 +24,12 @@ Specific solutions:
 - Postgres
 - Fauna
 
+Comparison of Postgres vs Fauna: https://docs.fauna.com/fauna/current/comparisons/compare-faunadb-vs-postgres
 Note: Postgres offers SQL as a query language, while Fauna supports GraphQL and FQL.
+
+Things we gotta be careful with if we choose Fauna:
+- we need to have STRICT data structures
+- how easy is it to stand up an almost-identical dev DB?
 
 What else *might* we want to store? (nvm - Diana's team is already doing this)
 ~~- Patient information: name, birthdate, insurance info, email address, phone number, availability, etc. The schema here is a lot clearer and should probably be implemented with a SQL database (perhaps Postgres). But we can punt on this decision until we need a solution for this.~~
