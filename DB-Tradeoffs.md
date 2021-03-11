@@ -10,19 +10,16 @@ Priorities:
 Solution:
 The scrapers mostly follow a common schema. (We should enforce this.) But if we do have a common schema, it will be easy to create a relational DB to store the info. 
 
-Tables needed:
-- Table 1 for storing location info (id, name, signup link)
-- Table 2: BIG log-event-based table: each time it runs, add a row to table (link back to id for location)
-  * plus add a "view" on it - latest output table - a fake table generated from a real table; just grab the most recent
-- Table 3: Each location for each run of scraper - distinguish between stale data and no data (to show we scraped for everything)
+See tables here: https://dbdiagram.io/d/604a3f7dfcdcb6230b23b486
+- Table 1 (locations): for storing location info
+- Table 2 (scraper_runs): for storing each run's metadata (which locations generated data)
+- Table 3 (availabilities): for storing each run's availability info
 
 Specific solutions:
 - Postgres
 - Fauna
 
 Note: Postgres offers SQL as a query language, while Fauna supports GraphQL and FQL.
-
-
 
 What else *might* we want to store? (nvm - Diana's team is already doing this)
 ~~- Patient information: name, birthdate, insurance info, email address, phone number, availability, etc. The schema here is a lot clearer and should probably be implemented with a SQL database (perhaps Postgres). But we can punt on this decision until we need a solution for this.~~
