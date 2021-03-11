@@ -19,7 +19,8 @@ Tables needed:
 Specific solutions:
 - Postgres
 - Fauna
-Postgres offers SQL as a query language, while Fauna supports GraphQL and FQL.
+
+Note: Postgres offers SQL as a query language, while Fauna supports GraphQL and FQL.
 
 
 
