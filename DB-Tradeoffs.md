@@ -1,6 +1,9 @@
 What do we need to store?
 - availability data generated from each scraper run (they run every 1 min)
-- We need to store the data *over time* so we can query for it historically
+- we need to store the data *over time* so we can query for it historically
+
+What's wrong with the current approach? (publish a new JSON file to S3 every 1 min)
+- it's hard to query historical data
 
 Priorities: 
 - easy to migrate to
