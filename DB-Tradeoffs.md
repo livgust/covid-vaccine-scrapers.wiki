@@ -1,5 +1,5 @@
 What do we need to store?
-- JSON representing availability data
+- availability data generated from each scraper run (they run ever 1 min)
 - We need to store the data *over time* so we can query for it historically
 
 Priorities: 
