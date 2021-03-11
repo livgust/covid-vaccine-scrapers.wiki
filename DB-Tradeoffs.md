@@ -1,5 +1,5 @@
 What do we need to store?
-- availability data generated from each scraper run (they run ever 1 min)
+- availability data generated from each scraper run (they run every 1 min)
 - We need to store the data *over time* so we can query for it historically
 
 Priorities: 
