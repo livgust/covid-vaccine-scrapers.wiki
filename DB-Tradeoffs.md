@@ -32,6 +32,7 @@ Highlights of the page
 - `Fauna’s architecture originates in the serverless era, and is designed for scalable access from globally distributed applications over the public internet.` We'd like to choose something serverless so we don't have to worry about managing infrastructure.
 - `To enforce specific schemas within Fauna, you can use application-side checks, or use functions (stored procedures) for writes, which lets the database run custom logic before transactions are committed. Declarative schemas are on the Fauna roadmap.`
 - `Another difference is that Fauna also has graph database roots. For example, in Postgres and other relational databases, one-to-many relationships would be constructed via join tables. In Fauna, a join collection works well, but you can also choose to directly refer from one document to another via references (foreign keys) within the documents, and index whatever query patterns you want to pre-materialize. The index functions as a system-managed join table, simplifying the data model.`
+- Also, with Fauna we have the support provided via Fauna's Slack channel and we've corresponded with the CTO (hi Evan if you're reading this) who has offered to help.
 
 **Given the need for a relational DB, but our desire to keep our infra serverless (and therefore spend less time on infra management), we are going to move forward with Fauna for now.**
 
