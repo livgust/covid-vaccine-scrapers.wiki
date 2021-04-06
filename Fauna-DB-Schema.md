@@ -13,7 +13,7 @@ The schema is represent in the following diagram: https://dbdiagram.io/d/606b73e
 - **scraperRunsByLocationRefSortByTimestamp**: given a location's ref (unique id), return all the associated `scraperRun`s, in order from newest-to-oldest
 - **appointmentsByScraperRun**: given a `scraperRun`'s ref, return all the associated appointment documents
 - **locationsByParentLocationRef**: given a parent location's ref, return all the associated "child" locations
-- **scraperRunsByParentScraperRunRef**: given a parent scraperRun, return all the associated "child" scraperRuns (more precisely, the scraperRuns of child locations)
+- **scraperRunsByParentScraperRunRef**: given a parent scraperRun's ref, return all the associated "child" scraperRuns (more precisely, the scraperRuns of child locations)
 
 ### Uses
 We use these Collections/Indices in the following way: 
