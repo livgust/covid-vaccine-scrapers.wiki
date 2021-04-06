@@ -9,6 +9,7 @@ We store documents in a few Collections, and we make associations between the Co
 - scraperRunsByLocationRefSortByTimestamp: given a location's ref (unique id), return all the associated scraperRuns, in order from newest-to-oldest
 - appointmentsByScraperRun: given a scraperRuns' ref, return all the associated appointment documents
 
+### Uses
 We use these main Collections/Indexes in the following way: 
 - To WRITE data, on a given scraper's output, we check if the location exists already - if not, we write it. Then we add a scraperRun and any associated appointments, if there are any.
 - To READ data, we will have a lambda that executes the following: for each locations document, grab the newest associated scraperRun, and any associated appointments. 
