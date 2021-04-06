@@ -25,7 +25,7 @@ We use these Collections/Indices in the following way:
 1. For each location we find within that scraper run, we create a new document in the `scraperRun` table, linked to the `location` and `parentScraperRun`.
 1. If that location has availability, we create a new document in the `appointments` table to detail the availability.
 
-####Reading
+#### Reading
 1. For each `parentLocation`, we find the latest `parentScraperRun`.
 1. We then link each `parentScraperRun` with its `scraperRun`s, and each `scraperRun` is linked to its `location` and `appointments`.
 
