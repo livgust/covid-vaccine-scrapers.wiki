@@ -10,10 +10,10 @@ The schema is represent in the following diagram: https://dbdiagram.io/d/606b73e
 - **appointments**: one document represents appointment availability information for one date, associated with one `scraperRun`
 
 ### Indexes:
-- **scraperRunsByLocationRefSortByTimestamp**: given a location's ref (unique id), return all the associated `scraperRun`s, in order from newest-to-oldest
-- **appointmentsByScraperRun**: given a `scraperRun`'s ref, return all the associated appointment documents
-- **locationsByParentLocationRef**: given a parent location's ref, return all the associated "child" locations
-- **scraperRunsByParentScraperRunRef**: given a parent scraperRun's ref, return all the associated "child" scraperRuns (more precisely, the scraperRuns of child locations)
+- **scraperRunsByLocationRefSortByTimestamp**: given a `location`'s ref (unique id), return all the associated `scraperRun`s, in order from newest to oldest
+- **appointmentsByScraperRun**: given a `scraperRun`'s ref, return all the associated `appointments`
+- **locationsByParentLocationRef**: given a `parentLocation`'s ref, return all the associated "child" `location`s
+- **scraperRunsByParentScraperRunRef**: given a `parentScraperRun`'s ref, return all the associated "child" `scraperRun`s (more precisely, the `scraperRun`s of child `location`s)
 
 ### Uses
 We use these Collections/Indices in the following way: 
