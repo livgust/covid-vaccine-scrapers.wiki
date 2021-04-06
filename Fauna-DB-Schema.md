@@ -17,12 +17,14 @@ The schema is represent in the following diagram: https://dbdiagram.io/d/606b73e
 
 ### Uses
 We use these Collections/Indices in the following way: 
+
 #### Writing
 1. For each scraper run, we create a `parentLocation` entry if it does not exist.
 1. Then, we create a new document in the `parentScraperRun` table linked to that `parentLocation`.
 1. For each location we find within that scraper run, we check if a matching entry in `locations` exists and write a new one if not.
 1. For each location we find within that scraper run, we create a new document in the `scraperRun` table, linked to the `location` and `parentScraperRun`.
 1. If that location has availability, we create a new document in the `appointments` table to detail the availability.
+
 ####Reading
 1. For each `parentLocation`, we find the latest `parentScraperRun`.
 1. We then link each `parentScraperRun` with its `scraperRun`s, and each `scraperRun` is linked to its `location` and `appointments`.
