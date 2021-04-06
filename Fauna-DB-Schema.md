@@ -2,31 +2,30 @@ We store documents in a few Collections, and we make associations between the Co
 
 The schema is represent in the following diagram: https://dbdiagram.io/d/606b73e9ecb54e10c33ec955 and explained below.
 
-### Collections (main):
-- **locations**: one document represents one vaccination location (contains name, address, etc)
-- **scraperRuns**: one document represents one run of a scraper, associated with a particular location
-- **appointments**: one document represents appointment availability information for one date, associated with a particular scraperRun
+### Collections:
+- **locations**: one document represents one vaccination location/clinic (contains name, address, etc), associated with one `parentLocation`
+- **parentLocations**: one document represents a parent location's name, address etc. You can equate a "parent location" to a single scraper. Some of our scrapers, like Atrius, only have one location they scrape, but others have multiple - like Walgreens or MAImmunizations.
+- **scraperRuns**: one document represents one run of a scraper, associated with a particular `location` and a `parentScraperRun`
+- **parentScraperRuns**: one document represents one run of a scraper, associated with one `parentLocation`
+- **appointments**: one document represents appointment availability information for one date, associated with one `scraperRun`
 
-### Indexes (main):
-- **scraperRunsByLocationRefSortByTimestamp**: given a location's ref (unique id), return all the associated scraperRuns, in order from newest-to-oldest
-- **appointmentsByScraperRun**: given a scraperRun's ref, return all the associated appointment documents
-
-### Uses
-We use these main Collections/Indexes in the following way: 
-- To WRITE data, on a given scraper's output, we check if the location exists already - if not, we write it. Then we add a scraperRun and any associated appointments, if there are dates where the number of appointments is greater than zero.
-- To READ data, we will have a lambda that executes the following: for each location document, grab the newest associated scraperRun, and any associated appointments. 
-
-### Collections (supplementary):
-- **parentLocations**: one document represents a parent location's name, address etc. For example, Walgreens and MAImmunizations have several "child" locations, and thus are "parent" locations.
-- **parentScraperRuns**: one document represents one run of a scraper, associated with a particular parent location
-
-### Indexes (supplementary):
+### Indexes:
+- **scraperRunsByLocationRefSortByTimestamp**: given a location's ref (unique id), return all the associated `scraperRun`s, in order from newest-to-oldest
+- **appointmentsByScraperRun**: given a `scraperRun`'s ref, return all the associated appointment documents
 - **locationsByParentLocationRef**: given a parent location's ref, return all the associated "child" locations
 - **scraperRunsByParentScraperRunRef**: given a parent scraperRun, return all the associated "child" scraperRuns (more precisely, the scraperRuns of child locations)
 
 ### Uses
-- To WRITE data, if a scraper is a "parent" (Walgreens, MAImmunizations, etc), write to both the parentLocations collection and once per child to the locations collection. Add a parentScraperRun for the parent and a scraperRun for each child, too. If the scraper is not a "parent", only write to the locations and scraperRuns collections. Add entries to the appointment collection, associating each entry with a particular scraperRun.
-- To READ data, we will have a lambda that executes the following: for each location's document, if there is no associated parentLocation, grab the newest associated scraperRun, and any associated appointments. If that location has an associated parentLocation, instead grab the newest parentScraperRun, and any associated appointments.
+We use these Collections/Indices in the following way: 
+#### Writing
+1. For each scraper run, we create a `parentLocation` entry if it does not exist.
+1. Then, we create a new document in the `parentScraperRun` table linked to that `parentLocation`.
+1. For each location we find within that scraper run, we check if a matching entry in `locations` exists and write a new one if not.
+1. For each location we find within that scraper run, we create a new document in the `scraperRun` table, linked to the `location` and `parentScraperRun`.
+1. If that location has availability, we create a new document in the `appointments` table to detail the availability.
+####Reading
+1. For each `parentLocation`, we find the latest `parentScraperRun`.
+1. We then link each `parentScraperRun` with its `scraperRun`s, and each `scraperRun` is linked to its `location` and `appointments`.
 
 
 Curious about Fauna's combo document / relational model? "FaunaDB’s model combines relational correctness and integrity with the ease of use of documents." Read more here: https://fauna.com/blog/unifying-relational-document-graph-and-temporal-data-models
